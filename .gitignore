@@ -6,3 +6,7 @@
 !/Run-*.cmd
 !/runs/
 !/runs/*.json
+
+!/references/
+!/references/*.json
+!/comparison.svg

@@ -1,0 +1,67 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "utc": "2026-12-30T12:40:44+00:00",
+  "cases": [
+    {
+      "case": "python_boundary",
+      "track": "patch",
+      "passed": true
+    },
+    {
+      "case": "python_chunks",
+      "track": "patch",
+      "passed": true
+    },
+    {
+      "case": "rust_sum",
+      "track": "patch",
+      "passed": true
+    },
+    {
+      "case": "rust_empty",
+      "track": "patch",
+      "passed": true
+    },
+    {
+      "case": "js_zero",
+      "track": "patch",
+      "passed": true
+    },
+    {
+      "case": "js_map",
+      "track": "patch",
+      "passed": true
+    },
+    {
+      "case": "sql_left_join",
+      "track": "patch",
+      "passed": true
+    },
+    {
+      "case": "python_average",
+      "track": "patch",
+      "passed": true
+    },
+    {
+      "case": "distance",
+      "track": "functional",
+      "passed": true
+    },
+    {
+      "case": "clamp",
+      "track": "functional",
+      "passed": true
+    },
+    {
+      "case": "ceil_div",
+      "track": "functional",
+      "passed": true
+    },
+    {
+      "case": "median3",
+      "track": "functional",
+      "passed": false
+    }
+  ]
+}

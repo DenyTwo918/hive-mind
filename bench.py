@@ -29,7 +29,7 @@ def publish():
     ref='refs/heads/benchmarks'
     remote=command('git','ls-remote','origin',ref).split()[0]
     pending=command('git','rev-parse','HEAD')!=remote
-    files=['RESULTS.md']
+    files=['RESULTS.md','comparison.svg']
     allowed=set('id model repo filename sha256 revision build suite utc context temperature seed device gpu vram_mib free_mib load_s offloaded_layers cases condition patch functional median_tps input_tokens output_tokens seconds'.split())
     fields=set('case track passed seconds input_tokens output_tokens decode_tps finish'.split())
     for p in RUNS.glob('*.json'):
@@ -79,6 +79,8 @@ def index():
             db.executemany('INSERT OR REPLACE INTO scores VALUES(?,?,?,?,?)',[(r['id'],c['case'],c['passed'],c['seconds'],c['decode_tps']) for c in r['cases']])
             lines.append('| {utc} | {condition} | [{model}](runs/{id}.json) | {gpu} | {patch} | {functional} | {median_tps} | {input_tokens} / {output_tokens} | {seconds} |'.format(**r))
     (ROOT/'RESULTS.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    import chart
+    chart.draw(ROOT)
     return records
 
 def idle(profile,size,wait):

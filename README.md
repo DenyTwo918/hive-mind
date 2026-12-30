@@ -1,6 +1,18 @@
-# Hive Mind · local coding benchmark
+# Hive Mind | Local vs. frontier coding models
 
 [Results](RESULTS.md) · [GGUF catalog](catalog.json) · [B65 preflight](B65.md)
+
+![Tasks solved by local and hosted models, and separate LiveCodeBench scores](comparison.svg)
+
+The first chart uses the latest idle-start run per model and GPU. Each model gets the same 12 prompts. Local runs use llama.cpp. Hosted references use a fresh Codex CLI session per task, low reasoning effort and the same graders. Inference settings, system instructions and output budgets differ. No cloud throughput is inferred. A one-task difference is 8.3 percentage points on this small sample.
+
+Published scores in the second chart come from the [Qwen3.5 397B model card](https://huggingface.co/Qwen/Qwen3.5-397B-A17B#benchmark-results) and the [Qwen3.5 4B model card](https://huggingface.co/Qwen/Qwen3.5-4B#benchmark-results). The two tables report LiveCodeBench v6 and may use different inference settings. These are reference scores for the original models.
+
+## Reproduce the chart
+
+Run `python -B chart.py` to redraw the SVG from the saved records. Optional hosted evaluations use `python -B reference.py gpt-6.3-astra` or `python -B reference.py gpt-6.2-sol` with the Windows Codex app and an active ChatGPT subscription. These consume subscription quota. Each run resumes from its local checkpoint.
+
+## Run locally
 
 Windows, Python 3.11+, Git, authenticated GitHub CLI. Place the Vulkan llama.cpp Windows distribution in runtime/ (tested b13599, 06a0bf671). Run from the benchmarks branch. No inference API, no login to Hugging Face. Some model repositories may require separate license acceptance.
 

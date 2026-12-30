@@ -28,6 +28,7 @@ class TestBench(unittest.TestCase):
         import contextlib, hashlib, json, sqlite3, tempfile, types
         from pathlib import Path
         with tempfile.TemporaryDirectory(dir=bench.ROOT) as folder, contextlib.ExitStack() as stack:
+            stack.enter_context(patch('chart.draw'))
             root=Path(folder)
             for name in ['CACHE','RUNS','TMP']:
                 directory=root/name
