@@ -7,3 +7,4 @@
 | 2026-12-30T12:39:21+00:00 | idle-start | [qwen25-coder-3b](runs/2c2c6f19ace74bec86c874c592867152.json) | AMD Radeon RX 6700 XT | 1 | 0 | 135.93 | 1502 / 643 | 8.71 |
 | 2026-12-30T12:42:40+00:00 | idle-start | [qwen35-agentic-4b](runs/ca82b80c1ca54215b80ae19d1e38cbaa.json) | AMD Radeon RX 6700 XT | 0 | 1 | 96.5 | 1342 / 244 | 7.36 |
 | 2026-12-30T12:46:03+00:00 | idle-start | [qwen35-3d-coder](runs/fb4984ff9287483895669adc66672e05.json) | AMD Radeon RX 6700 XT | 3 | 0 | 91.35 | 1342 / 338 | 8.75 |
+| 2026-12-30T12:49:06+00:00 | idle-start | [qwen35-4b](runs/6d3bd9810c91461e81f6361a44288577.json) | AMD Radeon RX 6700 XT | 0 | 1 | 94.68 | 1342 / 242 | 6.37 |
