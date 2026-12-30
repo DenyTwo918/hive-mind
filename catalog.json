@@ -1,0 +1,66 @@
+{
+  "qwen35-4b": {
+    "repo": "unsloth/Qwen3.5-4B-GGUF",
+    "filename": "Qwen3.5-4B-Q4_K_M.gguf",
+    "size": 2740937888,
+    "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "target": "both",
+    "notes": "General-purpose baseline for coding and tool use."
+  },
+  "qwen25-coder-3b": {
+    "repo": "Qwen/Qwen2.5-Coder-3B-Instruct-GGUF",
+    "filename": "qwen2.5-coder-3b-instruct-q4_k_m.gguf",
+    "size": 2104932800,
+    "sha256": "724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7",
+    "target": "both",
+    "notes": "Official small code instruction model."
+  },
+  "qwen3-coder-30b": {
+    "repo": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+    "filename": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+    "size": 18556689568,
+    "sha256": "fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad",
+    "target": "b65",
+    "notes": "Code-specialized mixture of experts."
+  },
+  "qwen35-agentic-4b": {
+    "repo": "mradermacher/qwen3.5-4b-agentic-coder-v4-GGUF",
+    "filename": "qwen3.5-4b-agentic-coder-v4.Q4_K_M.gguf",
+    "size": 2783447520,
+    "sha256": "c1268ef0ec3b0316ea62c081645d7bbaf80cf76288e4f6a590c22a073d64c920",
+    "target": "both",
+    "notes": "Community agentic coding fine-tune; evaluate tool adherence."
+  },
+  "qwen35-3d-coder": {
+    "repo": "Mungert/Qwen3.5-4B-3D-Coder-GGUF",
+    "filename": "Qwen3.5-4B-3D-Coder-q4_k_m.gguf",
+    "size": 2905823136,
+    "sha256": "091adafafa34dafda4a75a872a2ed7dd283f12c143b53bd3431c4c98c5133f84",
+    "target": "both",
+    "notes": "Community 3D coding specialization; general coding quality unverified."
+  },
+  "qwen36-35b": {
+    "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+    "filename": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+    "size": 22134528992,
+    "sha256": "ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61",
+    "target": "b65",
+    "notes": "General-purpose MoE candidate for coding; dynamic quantization."
+  },
+  "devstral-small-2": {
+    "repo": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+    "filename": "Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+    "size": 14334446752,
+    "sha256": "d14ba9edee1bb4c4996a726deb81e49ae81800a3216f0774634238c380aee496",
+    "target": "b65",
+    "notes": "Code agent instruction model."
+  },
+  "gemma4-12b": {
+    "repo": "google/gemma-4-12B-it-qat-q4_0-gguf",
+    "filename": "gemma-4-12b-it-qat-q4_0.gguf",
+    "size": 6975879296,
+    "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+    "target": "both",
+    "notes": "Verified local copy preferred."
+  }
+}

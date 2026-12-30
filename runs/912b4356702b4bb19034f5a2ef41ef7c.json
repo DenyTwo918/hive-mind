@@ -1,0 +1,149 @@
+{
+  "device": "Vulkan0",
+  "gpu": "AMD Radeon RX 6700 XT",
+  "vram_mib": 12272,
+  "free_mib": 11474,
+  "load_s": 6.1,
+  "offloaded_layers": 33,
+  "cases": [
+    {
+      "case": "python_boundary",
+      "track": "patch",
+      "passed": false,
+      "seconds": 4.0701,
+      "input_tokens": 195,
+      "output_tokens": 21,
+      "decode_tps": 10.342518351506001,
+      "finish": "stop"
+    },
+    {
+      "case": "python_chunks",
+      "track": "patch",
+      "passed": false,
+      "seconds": 1.5444,
+      "input_tokens": 129,
+      "output_tokens": 27,
+      "decode_tps": 23.59423719831138,
+      "finish": "stop"
+    },
+    {
+      "case": "rust_sum",
+      "track": "patch",
+      "passed": false,
+      "seconds": 1.3475,
+      "input_tokens": 145,
+      "output_tokens": 21,
+      "decode_tps": 23.64088549300703,
+      "finish": "stop"
+    },
+    {
+      "case": "rust_empty",
+      "track": "patch",
+      "passed": false,
+      "seconds": 1.3557,
+      "input_tokens": 120,
+      "output_tokens": 23,
+      "decode_tps": 23.6525059830089,
+      "finish": "stop"
+    },
+    {
+      "case": "js_zero",
+      "track": "patch",
+      "passed": false,
+      "seconds": 1.4237,
+      "input_tokens": 112,
+      "output_tokens": 25,
+      "decode_tps": 23.81514683030319,
+      "finish": "stop"
+    },
+    {
+      "case": "js_map",
+      "track": "patch",
+      "passed": false,
+      "seconds": 1.1405,
+      "input_tokens": 109,
+      "output_tokens": 18,
+      "decode_tps": 23.6412208326438,
+      "finish": "stop"
+    },
+    {
+      "case": "sql_left_join",
+      "track": "patch",
+      "passed": false,
+      "seconds": 1.1115,
+      "input_tokens": 126,
+      "output_tokens": 17,
+      "decode_tps": 23.907680491780987,
+      "finish": "stop"
+    },
+    {
+      "case": "python_average",
+      "track": "patch",
+      "passed": false,
+      "seconds": 1.3465,
+      "input_tokens": 116,
+      "output_tokens": 23,
+      "decode_tps": 24.01366595899121,
+      "finish": "stop"
+    },
+    {
+      "case": "distance",
+      "track": "functional",
+      "passed": false,
+      "seconds": 0.5671,
+      "input_tokens": 65,
+      "output_tokens": 6,
+      "decode_tps": 23.055711822046796,
+      "finish": "stop"
+    },
+    {
+      "case": "clamp",
+      "track": "functional",
+      "passed": false,
+      "seconds": 1.3005,
+      "input_tokens": 75,
+      "output_tokens": 23,
+      "decode_tps": 24.28821723381494,
+      "finish": "stop"
+    },
+    {
+      "case": "ceil_div",
+      "track": "functional",
+      "passed": true,
+      "seconds": 1.1199,
+      "input_tokens": 77,
+      "output_tokens": 18,
+      "decode_tps": 23.228613279115017,
+      "finish": "stop"
+    },
+    {
+      "case": "median3",
+      "track": "functional",
+      "passed": false,
+      "seconds": 1.1763,
+      "input_tokens": 73,
+      "output_tokens": 20,
+      "decode_tps": 24.138417307499303,
+      "finish": "stop"
+    }
+  ],
+  "id": "912b4356702b4bb19034f5a2ef41ef7c",
+  "model": "qwen35-4b",
+  "repo": "unsloth/Qwen3.5-4B-GGUF",
+  "filename": "Qwen3.5-4B-Q4_K_M.gguf",
+  "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+  "build": "1.2.0-dev (build 13599, commit 06a0bf671)",
+  "suite": "2874e9016494ee50f3f8abed7afc36b7bed17f55ba7dfa00f6079b4fe5f6a26d",
+  "utc": "2026-12-30T12:33:22+00:00",
+  "context": 4096,
+  "temperature": 0,
+  "seed": 42,
+  "condition": "pilot-uncontrolled",
+  "patch": 0,
+  "functional": 1,
+  "median_tps": 23.65,
+  "input_tokens": 1342,
+  "output_tokens": 242,
+  "seconds": 17.5
+}

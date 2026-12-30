@@ -1,0 +1,8 @@
+*
+!/.gitignore
+!/*.py
+!/catalog.json
+!/*.md
+!/Run-*.cmd
+!/runs/
+!/runs/*.json

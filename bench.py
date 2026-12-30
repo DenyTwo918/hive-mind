@@ -1,0 +1,147 @@
+"""Serial local benchmark. Publish before removing a managed download."""
+import argparse, datetime, hashlib, json, re, sqlite3, statistics, subprocess, time, uuid
+from pathlib import Path
+import engine, fetch
+
+ROOT=Path(__file__).resolve().parent
+CACHE=ROOT/'cache'
+RUNS=ROOT/'runs'
+TMP=ROOT/'tmp'
+DB=ROOT/'data'/'bench.sqlite'
+REMOTE='DenyTwo918/hive-mind'
+FILES='.gitignore README.md RESULTS.md bench.py engine.py fetch.py cases.py functional.py catalog.json test_cases.py test_fetch.py test_functional.py test_bench.py Run-AMD.cmd Run-B65.cmd'.split()
+
+def command(*args):
+    return subprocess.check_output(args,cwd=ROOT,text=True,timeout=120).strip()
+
+def verify_remote():
+    if command('git','branch','--show-current')!='benchmarks':
+        raise RuntimeError('Expected benchmarks branch')
+    for flag in ([],['--push']):
+        if command('git','remote','get-url',*flag,'--all','origin')!='https://github.com/'+REMOTE+'.git':
+            raise RuntimeError('Unexpected origin')
+    if command('gh','repo','view',REMOTE,'--json','isPrivate','--jq','.isPrivate')!='true':
+        raise RuntimeError('Private repo required')
+
+def publish():
+    verify_remote()
+    files=[f for f in FILES if (ROOT/f).is_file()]
+    files += ['runs/'+p.name for p in RUNS.glob('*.json') if re.fullmatch('[a-f0-9]{32}.json',p.name)]
+    command('git','add','--',*files)
+    staged=command('git','diff','--cached','--name-only').splitlines()
+    if set(staged)-set(files) or set(command('git','ls-files').splitlines())-set(files):
+        raise RuntimeError('Unexpected files')
+    if staged:
+        command('git','commit','-m','Record Hive Mind Vulkan coding benchmarks')
+    ref='refs/heads/benchmarks'
+    command('git','push','origin','HEAD:'+ref)
+    head=command('git','rev-parse','HEAD')
+    if command('git','ls-remote','origin',ref).split()[0]!=head:
+        raise RuntimeError('Remote verification failed')
+    print('Verified remote',head,flush=True)
+
+def summarize(r):
+    rows=r['cases']
+    rates=[c['decode_tps'] for c in rows if c['decode_tps']]
+    return dict(patch=sum(c['passed'] for c in rows if c['track']=='patch'),
+                functional=sum(c['passed'] for c in rows if c['track']=='functional'),
+                median_tps=round(statistics.median(rates),2) if rates else None,
+                input_tokens=sum(c['input_tokens'] for c in rows),
+                output_tokens=sum(c['output_tokens'] for c in rows),
+                seconds=round(sum(c['seconds'] for c in rows),2))
+
+def index():
+    records=sorted([json.loads(p.read_text()) for p in RUNS.glob('*.json')],key=lambda r:r['utc'])
+    lines=['# Hive Mind · Vulkan coding runs','',
+           '| UTC | Conditions | Model | GPU | Patch /8 | Functional /4 | Median decode tok/s | Input / output | Request time (s) |',
+           '|---|---|---|---|---:|---:|---:|---:|---:|']
+    with sqlite3.connect(DB) as db:
+        db.execute('CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, model TEXT, gpu TEXT, utc TEXT, suite TEXT, record TEXT)')
+        db.execute('CREATE TABLE IF NOT EXISTS scores(run_id TEXT, task TEXT, passed INTEGER, seconds REAL, tps REAL, PRIMARY KEY(run_id,task))')
+        for r in records:
+            db.execute('INSERT OR REPLACE INTO runs VALUES(?,?,?,?,?,?)',(r['id'],r['model'],r['gpu'],r['utc'],r['suite'],json.dumps(r)))
+            db.executemany('INSERT OR REPLACE INTO scores VALUES(?,?,?,?,?)',[(r['id'],c['case'],c['passed'],c['seconds'],c['decode_tps']) for c in r['cases']])
+            lines.append('| {utc} | {condition} | [{model}](runs/{id}.json) | {gpu} | {patch} | {functional} | {median_tps} | {input_tokens} / {output_tokens} | {seconds} |'.format(**r))
+    (ROOT/'RESULTS.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    return records
+
+def idle(profile,size,wait):
+    deadline=time.monotonic()+wait
+    while True:
+        hw=engine.detect(profile)
+        if hw['free_mib']>=size/1048576+1300:
+            # Conservative across adapters. Avoid GPU work during a game.
+            query="if (Get-Process -Name Warframe.x64 -ErrorAction SilentlyContinue) {100;exit}; (Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine -Filter 'UtilizationPercentage > 0' -ErrorAction Stop | Where-Object Name -Match 'engtype_(3D|Compute)' | Measure-Object UtilizationPercentage -Sum).Sum + 0"
+            if int(command('powershell','-NoProfile','-Command',query))<25:
+                return hw
+        if time.monotonic()>=deadline:
+            raise RuntimeError('GPU busy or insufficient VRAM. Retry later.')
+        print('Waiting for idle GPU',flush=True)
+        time.sleep(60)
+
+def measure(model,meta,opts):
+    hw=engine.detect(opts.gpu)
+    sha=meta['sha256']
+    version=subprocess.run([engine.SERVER,'--version'],capture_output=True,text=True,check=True)
+    build=re.search(r'version: (.+)',version.stdout+version.stderr)[1]
+    suite=hashlib.sha256(b''.join((ROOT/name).read_bytes().replace(b'\r\n',b'\n') for name in ['cases.py','functional.py','engine.py'])).hexdigest()
+    prior=any(r['condition']=='idle-start' and (r['gpu'],r['sha256'],r['suite'],r['build'])==(hw['gpu'],sha,suite,build) for r in index())
+    if not prior or opts.repeat:
+        idle(opts.gpu,meta['size'],opts.idle_wait)
+        path=opts.library/meta['filename']
+        revision='local-verified'
+        if not fetch._valid(path,sha,meta['size']):
+            print('Fetching',model,flush=True)
+            _,expected,length=fetch._metadata(meta['repo'],meta['filename'])
+            if expected!=sha or length!=meta['size']:
+                raise RuntimeError('Catalog changed before download')
+            path,digest,revision,_=fetch.get(meta['repo'],meta['filename'],CACHE)
+            if digest!=sha or path.stat().st_size!=meta['size']:
+                raise RuntimeError('Catalog changed, review SHA and size')
+        hw=idle(opts.gpu,meta['size'],opts.idle_wait)
+        uid=uuid.uuid4().hex
+        print('Testing',model,hw['gpu'],flush=True)
+        record=dict(condition='idle-start',id=uid,model=model,repo=meta['repo'],filename=meta['filename'],sha256=sha,
+                    revision=revision,build=build,suite=suite,utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
+                    context=4096,temperature=0,seed=42,**hw,**engine.run(path,hw,TMP/(uid+'.log')))
+        record.update(summarize(record))
+        temp=RUNS/(uid+'.tmp')
+        temp.write_text(json.dumps(record,indent=2)+'\n')
+        temp.replace(RUNS/(uid+'.json'))
+        index()
+        print(model,summarize(record),flush=True)
+    else:
+        print('Already measured',model,flush=True)
+    if opts.publish:
+        publish()
+        for path in CACHE.glob(sha+'-*.gguf'):
+            if fetch.cleanup(path,sha,CACHE):
+                print('Removed verified benchmark download',model,flush=True)
+
+def main():
+    import msvcrt
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--gpu',choices=['amd','b65'],required=True)
+    parser.add_argument('--models',nargs='+')
+    parser.add_argument('--library',type=Path,default=ROOT.parent/'LocalAI'/'models')
+    parser.add_argument('--idle-wait',type=int,default=120)
+    parser.add_argument('--publish',action='store_true')
+    parser.add_argument('--repeat',action='store_true')
+    opts=parser.parse_args()
+    catalog=json.loads((ROOT/'catalog.json').read_text())
+    available=[k for k,v in catalog.items() if v['target'] in ('both',opts.gpu)]
+    models=opts.models or available
+    if set(models)-set(available):
+        parser.error('Unknown model or incompatible GPU')
+    for d in (CACHE,RUNS,DB.parent,TMP):
+        d.mkdir(exist_ok=True)
+    with (TMP/'lock').open('a+b') as handle:
+        msvcrt.locking(handle.fileno(),msvcrt.LK_NBLCK,1)
+        engine.detect(opts.gpu)
+        if opts.publish:
+            verify_remote()
+        for model in models:
+            measure(model,catalog[model],opts)
+
+if __name__=='__main__':
+    main()
