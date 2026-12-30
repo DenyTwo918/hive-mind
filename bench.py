@@ -93,8 +93,14 @@ def idle(profile,size,wait):
     while True:
         hw=engine.detect(profile)
         if hw['free_mib']>=size/1048576+1300:
-            # Conservative across adapters. Avoid GPU work during a game.
-            query="if (Get-Process -Name Warframe.x64 -ErrorAction SilentlyContinue) {100;exit}; (Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine -Filter 'UtilizationPercentage > 0' -ErrorAction Stop | Where-Object Name -Match 'engtype_(3D|Compute)' | Measure-Object UtilizationPercentage -Sum).Sum + 0"
+            from adapters import adapters
+            ids=[luid for name,luid in adapters() if name==hw.get('gpu')]
+            pattern='|'.join(ids) or 'luid_'
+            query=("$ErrorActionPreference='Stop'; $desktop=@((Get-Process -Name dwm -ErrorAction SilentlyContinue).Id); "
+                   "$usage=Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine -Filter 'UtilizationPercentage > 0' | "
+                   "Where-Object { $_.Name -match '"+pattern+"' -and $_.Name -match 'engtype_(3D|Compute)' -and "
+                   "$_.Name -match '^pid_([0-9]+)_' -and $desktop -notcontains [int]$Matches[1] } | "
+                   "Measure-Object UtilizationPercentage -Sum; [int]$usage.Sum")
             if int(command('powershell','-NoProfile','-Command',query))<25:
                 return hw
         if time.monotonic()>=deadline:
@@ -154,6 +160,7 @@ def measure(model,meta,opts):
     else:
         print('Already measured',model,flush=True)
     if opts.publish:
+        print('Publishing',model,flush=True)
         publish()
         for path in CACHE.glob(sha+'-*.gguf'):
             if fetch.cleanup(path,sha,CACHE):
@@ -208,10 +215,14 @@ def main():
     with (TMP/'lock').open('a+b') as handle:
         msvcrt.locking(handle.fileno(),msvcrt.LK_NBLCK,1)
         engine.detect(opts.gpu)
+        import live
+        live.start(opts.gpu,models)
         if opts.publish:
             verify_remote()
         for model in models:
+            print('Selected',model,flush=True)
             measure(model,catalog[model],opts)
+        live.finish('done')
 
 if __name__=='__main__':
     main()
