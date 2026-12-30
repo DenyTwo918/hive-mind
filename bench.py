@@ -1,5 +1,5 @@
 """Serial local benchmark. Publish before removing a managed download."""
-import argparse, datetime, hashlib, json, re, sqlite3, statistics, subprocess, time, uuid
+import contextlib, argparse, datetime, hashlib, json, re, sqlite3, statistics, subprocess, time, uuid
 from pathlib import Path
 import engine, fetch
 
@@ -9,7 +9,7 @@ RUNS=ROOT/'runs'
 TMP=ROOT/'tmp'
 DB=ROOT/'data'/'bench.sqlite'
 REMOTE='DenyTwo918/hive-mind'
-FILES='.gitignore README.md RESULTS.md bench.py engine.py fetch.py cases.py functional.py catalog.json test_cases.py test_fetch.py test_functional.py test_bench.py Run-AMD.cmd Run-B65.cmd'.split()
+FILES='.gitignore README.md B65.md RESULTS.md bench.py engine.py fetch.py cases.py functional.py catalog.json test_cases.py test_fetch.py test_functional.py test_bench.py Run-AMD.cmd Run-B65.cmd'.split()
 
 def command(*args):
     return subprocess.check_output(args,cwd=ROOT,text=True,timeout=120).strip()
@@ -55,7 +55,7 @@ def index():
     lines=['# Hive Mind · Vulkan coding runs','',
            '| UTC | Conditions | Model | GPU | Patch /8 | Functional /4 | Median decode tok/s | Input / output | Request time (s) |',
            '|---|---|---|---|---:|---:|---:|---:|---:|']
-    with sqlite3.connect(DB) as db:
+    with contextlib.closing(sqlite3.connect(DB)) as db, db:
         db.execute('CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, model TEXT, gpu TEXT, utc TEXT, suite TEXT, record TEXT)')
         db.execute('CREATE TABLE IF NOT EXISTS scores(run_id TEXT, task TEXT, passed INTEGER, seconds REAL, tps REAL, PRIMARY KEY(run_id,task))')
         for r in records:
@@ -77,7 +77,7 @@ def idle(profile,size,wait):
         if time.monotonic()>=deadline:
             raise RuntimeError('GPU busy or insufficient VRAM. Retry later.')
         print('Waiting for idle GPU',flush=True)
-        time.sleep(60)
+        time.sleep(min(60,max(0,deadline-time.monotonic())))
 
 def measure(model,meta,opts):
     hw=engine.detect(opts.gpu)
@@ -130,7 +130,7 @@ def main():
     opts=parser.parse_args()
     catalog=json.loads((ROOT/'catalog.json').read_text())
     available=[k for k,v in catalog.items() if v['target'] in ('both',opts.gpu)]
-    models=opts.models or available
+    models=opts.models or sorted(available,key=lambda key: catalog[key]['target']=='both')
     if set(models)-set(available):
         parser.error('Unknown model or incompatible GPU')
     for d in (CACHE,RUNS,DB.parent,TMP):

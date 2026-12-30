@@ -23,3 +23,46 @@ class TestBench(unittest.TestCase):
         result=bench.summarize(dict(cases=[row,dict(row,passed=False,track='patch')]))
         self.assertEqual((result['functional'],result['patch'],result['input_tokens']),(1,0,14))
 
+
+    def test_failed_publication_recovers_without_second_inference(self):
+        import contextlib, hashlib, json, sqlite3, tempfile, types
+        from pathlib import Path
+        with tempfile.TemporaryDirectory(dir=bench.ROOT) as folder, contextlib.ExitStack() as stack:
+            root=Path(folder)
+            for name in ['CACHE','RUNS','TMP']:
+                directory=root/name
+                directory.mkdir()
+                stack.enter_context(patch.object(bench,name,directory))
+            stack.enter_context(patch.object(bench,'DB',root/'db.sqlite'))
+            for name in ['engine.py','cases.py','functional.py']:
+                (root/name).write_text('fixture')
+            stack.enter_context(patch.object(bench,'ROOT',root))
+            payload=b'GGUF'+bytes(256)
+            sha=hashlib.sha256(payload).hexdigest()
+            nonce='0'*32
+            managed=bench.CACHE/(sha+'-'+nonce+'.gguf')
+            managed.write_bytes(payload)
+            bench.fetch._marker(managed).write_text(json.dumps(dict(sha256=sha,nonce=nonce)))
+            external=bench.CACHE/(sha+'-'+'1'*32+'.gguf')
+            external.write_bytes(payload)
+            args=types.SimpleNamespace(gpu='amd',repeat=False,publish=True,library=root,idle_wait=0)
+            meta=dict(sha256=sha,repo='test/demo',size=len(payload),filename='demo.gguf')
+            hw=dict(gpu='GPU')
+            stack.enter_context(patch.object(bench.engine,'detect',return_value=hw))
+            stack.enter_context(patch.object(bench,'idle',return_value=hw))
+            stack.enter_context(patch.object(bench.subprocess,'run',return_value=types.SimpleNamespace(stdout='version: test',stderr='')))
+            stack.enter_context(patch.object(bench.fetch,'_metadata',return_value=('rev',sha,len(payload))))
+            get=stack.enter_context(patch.object(bench.fetch,'get',return_value=(managed,sha,'rev',True)))
+            case=dict(case='x',passed=True,seconds=1,track='functional',decode_tps=5,input_tokens=3,output_tokens=1)
+            run=stack.enter_context(patch.object(bench.engine,'run',return_value=dict(cases=[case])))
+            publish=stack.enter_context(patch.object(bench,'publish',side_effect=[RuntimeError('offline'),None]))
+            with self.assertRaisesRegex(RuntimeError,'offline'):
+                bench.measure('fixture',meta,args)
+            self.assertTrue(managed.exists())
+            self.assertEqual(len(list(bench.RUNS.glob('*.json'))),1)
+            bench.measure('fixture',meta,args)
+            self.assertFalse(managed.exists())
+            self.assertEqual(external.read_bytes(),payload)
+            self.assertEqual((get.call_count,run.call_count,publish.call_count),(1,1,2))
+            with contextlib.closing(sqlite3.connect(bench.DB)) as db:
+                self.assertEqual(db.execute('select count(*) from scores').fetchone(),(1,))

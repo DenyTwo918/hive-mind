@@ -101,6 +101,45 @@ class FetchTests(unittest.TestCase):
                 fetch.get("org/model", "model.gguf", self.cache)
         self.assertEqual(list(self.cache.glob("*.gguf")), [])
 
+    @patch.object(fetch, "RESERVE", 0)
+    @patch.object(fetch, "RANGE_SIZE", 32)
+    @patch.object(fetch.time, "sleep")
+    def test_parallel_retries_and_resumes_contiguous_prefix(self, sleep):
+        import threading
+        lock = threading.Lock()
+        calls = {}
+        fail_later = True
+
+        def ranged(url, headers=None):
+            if "/api/models/" in url:
+                return self.opener(url)
+            start, end = map(int, headers["Range"].removeprefix("bytes=").split("-"))
+            with lock:
+                calls[start] = calls.get(start, 0) + 1
+                attempt = calls[start]
+            if start == 0 and attempt == 1:
+                raise OSError("transient")
+            if start == 64 and fail_later:
+                raise OSError("interrupted")
+            return Response(self.data[start:end+1], 206, {
+                "Content-Range": f"bytes {start}-{end}/{len(self.data)}"})
+
+        # Failure in the first batch leaves two completed ranges on disk.
+        with patch.object(fetch, "_open", side_effect=ranged):
+            with self.assertRaises(OSError):
+                fetch.get("org/model", "model.gguf", self.cache)
+            part, = self.cache.glob("*.part")
+            self.assertEqual(part.read_bytes(), self.data[:64])
+            self.assertEqual(calls[0], 2)
+            self.assertEqual(calls[64], 5)
+            self.assertEqual(sleep.call_count, 5)
+            fail_later = False
+            path, _, _, _ = fetch.get("org/model", "model.gguf", self.cache)
+        self.assertEqual(path.read_bytes(), self.data)
+        self.assertEqual(calls[0], 2)
+        self.assertEqual(calls[32], 1)
+        self.assertFalse(part.exists())
+
     def test_reserve_and_invalid_metadata(self):
         with patch.object(fetch, "_open", side_effect=self.opener), patch.object(fetch, "RESERVE", 10**30):
             with self.assertRaises(OSError):
