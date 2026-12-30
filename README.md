@@ -25,3 +25,7 @@ Windows, Python 3.11+, Git, authenticated GitHub CLI. Place the Vulkan llama.cpp
 ## Interpretation
 
 Eight strict JSON repair tasks accept listed line replacements only. Alternative valid code can fail. Four expressions are checked on hidden inputs using a restricted arithmetic interpreter. Model output is never executed as a program. No repository-scale agent quality inference. Context 4096, seed 42, temperature 0, max 256 tokens, reasoning disabled. Median of per-request decode rates, request time excluding model load. Compare only matching suites, builds and conditions. Pilot-uncontrolled runs lack an idle check and are excluded from deduplication. No raw replies, logs, weights or machine paths in results.
+
+## Verification
+
+Run `python -B audit.py --remote` to check the task lists and score totals, compare SQLite to JSON, regenerate the chart in a temporary directory, and check the published branch against local records. The audit lists unmeasured models for each GPU. It does not start inference or download any weights.

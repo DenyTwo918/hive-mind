@@ -4,7 +4,8 @@ import json
 from html import escape
 
 ROOT=Path(__file__).resolve().parent
-NAMES={'gemma4-12b':'Gemma 4 12B','qwen35-4b':'Qwen3.5 4B','qwen25-coder-3b':'Qwen2.5 Coder 3B',
+NAMES={'glm47-flash':'GLM-4.7 Flash','qwen36-27b-coder':'Qwen3.6 Coder 27B',
+       'gemma4-12b':'Gemma 4 12B','qwen35-4b':'Qwen3.5 4B','qwen25-coder-3b':'Qwen2.5 Coder 3B',
        'qwen35-agentic-4b':'Agentic Coder 4B','qwen35-3d-coder':'3D Coder 4B','qwen3-coder-30b':'Qwen3 Coder 30B',
        'devstral-small-2':'Devstral Small 2','qwen36-35b':'Qwen3.6 35B','gpt-6.3-astra':'GPT-6.3 Astra','gpt-6.2-sol':'GPT-6.2 Sol','gpt-6-luna':'GPT-6 Luna'}
 PUBLIC=[('Gemini 3 Pro',90.7),('GPT-5.2',87.7),('Claude Opus 4.5',84.8),('Qwen3.5 4B',55.8)]

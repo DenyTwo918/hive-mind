@@ -62,5 +62,23 @@
     "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
     "target": "both",
     "notes": "Verified local copy preferred."
+  },
+  "glm47-flash": {
+    "repo": "unsloth/GLM-4.7-Flash-GGUF",
+    "filename": "GLM-4.7-Flash-Q4_K_M.gguf",
+    "size": 18312339808,
+    "sha256": "29837ed2c0fc5f51981adf8ac8083fcf80743c598381f13e9f06cbad0498b174",
+    "target": "b65",
+    "notes": "General reasoning and coding MoE baseline.",
+    "revision": "0d32489ecb9db6d2a4fc93bd27ef01519f95474d"
+  },
+  "qwen36-27b-coder": {
+    "repo": "ManniX-ITA/Qwen3.6-27B-A3B-Coder-MTP-GGUF",
+    "filename": "Qwen3.6-27B-A3B-Coder-Q4_K_M.gguf",
+    "size": 16057050592,
+    "sha256": "baf6dfd9eb22799143ae96c89ddb2971733e2f3029783685e18c873c576457de",
+    "target": "b65",
+    "notes": "Community coding-specialized expert-pruned MoE; quality and MTP support untested.",
+    "revision": "d32c4c040c7ad28f09c0315ee90a8e0514efc1cb"
   }
 }

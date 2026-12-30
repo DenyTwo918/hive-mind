@@ -85,3 +85,14 @@ class TestBench(unittest.TestCase):
             self.assertNotIn('RX 6700 XT',values)
             self.assertIn('9/12',values)
             self.assertIn('GPT-6.3 Astra',values)
+
+    def test_device_selection_by_name_with_multiple_adapters(self):
+        import types
+        listing = (b'Vulkan0: AMD Radeon RX 6700 XT (12272 MiB, 11000 MiB free)\n'
+                   b'Vulkan1: Intel(R) Arc(TM) Pro B65 Graphics (32768 MiB, 31000 MiB free)\n')
+        with patch.object(bench.subprocess,'run',return_value=types.SimpleNamespace(stdout=listing,stderr=b'')):
+            self.assertEqual(bench.engine.detect('b65')['device'],'Vulkan1')
+            self.assertEqual(bench.engine.detect('amd')['device'],'Vulkan0')
+        with patch.object(bench.subprocess,'run',return_value=types.SimpleNamespace(stdout=listing.splitlines()[0],stderr=b'')):
+            with self.assertRaisesRegex(RuntimeError,'absent'):
+                bench.engine.detect('b65')
