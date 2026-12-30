@@ -10,3 +10,4 @@
 | 2026-12-30T12:49:06+00:00 | idle-start | [qwen35-4b](runs/6d3bd9810c91461e81f6361a44288577.json) | AMD Radeon RX 6700 XT | 0 | 1 | 94.68 | 1342 / 242 | 6.37 |
 | 2026-12-30T15:05:57+00:00 | idle-start | [qwen3-coder-30b](runs/8996e26a274f40efa44977dfcd331041.json) | Intel(R) Arc(TM) Pro B65 Graphics | 3 | 3 | 28.38 | 1250 / 385 | 22.36 |
 | 2026-12-30T15:28:56+00:00 | idle-start | [qwen3-coder-30b](runs/fda65f0ba17d43ac91a14554be668bbb.json) | Intel(R) Arc(TM) Pro B65 Graphics | 3 | 3 | 97.72 | 1250 / 385 | 8.52 |
+| 2026-12-30T15:49:32+00:00 | idle-start | [qwen36-35b](runs/9c1de9ffd3d247b9a15d5c1ecc40cd2d.json) | Intel(R) Arc(TM) Pro B65 Graphics | 5 | 2 | 78.62 | 1342 / 352 | 13.46 |

@@ -1,0 +1,149 @@
+{
+  "condition": "idle-start",
+  "id": "9c1de9ffd3d247b9a15d5c1ecc40cd2d",
+  "model": "qwen36-35b",
+  "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+  "filename": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+  "sha256": "ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61",
+  "revision": "a483e9e6cbd595906af30beda3187c2663a1118c",
+  "build": "1.2.0-dev (build 13599, commit 06a0bf671)",
+  "suite": "2874e9016494ee50f3f8abed7afc36b7bed17f55ba7dfa00f6079b4fe5f6a26d",
+  "utc": "2026-12-30T15:49:32+00:00",
+  "context": 4096,
+  "temperature": 0,
+  "seed": 42,
+  "device": "Vulkan1",
+  "gpu": "Intel(R) Arc(TM) Pro B65 Graphics",
+  "vram_mib": 32630,
+  "free_mib": 31861,
+  "load_s": 68.501,
+  "offloaded_layers": 41,
+  "cases": [
+    {
+      "case": "python_boundary",
+      "track": "patch",
+      "passed": false,
+      "seconds": 5.8302,
+      "input_tokens": 195,
+      "output_tokens": 21,
+      "decode_tps": 15.894283938667135,
+      "finish": "stop"
+    },
+    {
+      "case": "python_chunks",
+      "track": "patch",
+      "passed": true,
+      "seconds": 0.4946,
+      "input_tokens": 129,
+      "output_tokens": 14,
+      "decode_tps": 75.80749561191227,
+      "finish": "stop"
+    },
+    {
+      "case": "rust_sum",
+      "track": "patch",
+      "passed": true,
+      "seconds": 0.4461,
+      "input_tokens": 145,
+      "output_tokens": 12,
+      "decode_tps": 77.81605698965046,
+      "finish": "stop"
+    },
+    {
+      "case": "rust_empty",
+      "track": "patch",
+      "passed": false,
+      "seconds": 0.5728,
+      "input_tokens": 120,
+      "output_tokens": 23,
+      "decode_tps": 79.04257880006179,
+      "finish": "stop"
+    },
+    {
+      "case": "js_zero",
+      "track": "patch",
+      "passed": true,
+      "seconds": 0.4654,
+      "input_tokens": 112,
+      "output_tokens": 15,
+      "decode_tps": 78.34490786079229,
+      "finish": "stop"
+    },
+    {
+      "case": "js_map",
+      "track": "patch",
+      "passed": true,
+      "seconds": 0.4802,
+      "input_tokens": 109,
+      "output_tokens": 17,
+      "decode_tps": 78.6140345705217,
+      "finish": "stop"
+    },
+    {
+      "case": "sql_left_join",
+      "track": "patch",
+      "passed": false,
+      "seconds": 0.5045,
+      "input_tokens": 126,
+      "output_tokens": 17,
+      "decode_tps": 78.98348257920561,
+      "finish": "stop"
+    },
+    {
+      "case": "python_average",
+      "track": "patch",
+      "passed": true,
+      "seconds": 0.5653,
+      "input_tokens": 116,
+      "output_tokens": 23,
+      "decode_tps": 79.11477756161062,
+      "finish": "stop"
+    },
+    {
+      "case": "distance",
+      "track": "functional",
+      "passed": true,
+      "seconds": 0.9159,
+      "input_tokens": 65,
+      "output_tokens": 19,
+      "decode_tps": 78.6283717374686,
+      "finish": "stop"
+    },
+    {
+      "case": "clamp",
+      "track": "functional",
+      "passed": false,
+      "seconds": 1.9272,
+      "input_tokens": 75,
+      "output_tokens": 133,
+      "decode_tps": 80.17853086205284,
+      "finish": "stop"
+    },
+    {
+      "case": "ceil_div",
+      "track": "functional",
+      "passed": true,
+      "seconds": 0.3889,
+      "input_tokens": 77,
+      "output_tokens": 10,
+      "decode_tps": 76.84491841631161,
+      "finish": "stop"
+    },
+    {
+      "case": "median3",
+      "track": "functional",
+      "passed": false,
+      "seconds": 0.87,
+      "input_tokens": 73,
+      "output_tokens": 48,
+      "decode_tps": 80.00081702962073,
+      "finish": "stop"
+    }
+  ],
+  "patch": 5,
+  "functional": 2,
+  "median_tps": 78.62,
+  "input_tokens": 1342,
+  "output_tokens": 352,
+  "seconds": 13.46
+}

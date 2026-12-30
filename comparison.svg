@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1047" viewBox="0 0 1040 1047" role="img" aria-labelledby="title"><title id="title">Coding accuracy on 12 tasks and separate published LiveCodeBench scores</title>
-<rect x="0" y="0" width="1040" height="1047" rx="20" fill="#101923"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1109" viewBox="0 0 1040 1109" role="img" aria-labelledby="title"><title id="title">Coding accuracy on 12 tasks and separate published LiveCodeBench scores</title>
+<rect x="0" y="0" width="1040" height="1109" rx="20" fill="#101923"/>
 <text x="40" y="39" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#55e1ad" font-weight="700" text-anchor="start">HIVE MIND    /    CODING BENCHMARKS</text>
 <text x="40" y="87" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#f4f7fb" font-weight="700" text-anchor="start">How many coding tasks did each model solve?</text>
 <text x="40" y="119" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#afbed0" font-weight="400" text-anchor="start">Same 12 prompts and scoring rules. Different runtimes and reasoning budgets. Higher is better.</text>
@@ -63,7 +63,7 @@
 <text x="748" y="327" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">6/8</text>
 <text x="830" y="327" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">2/4</text>
 <text x="979" y="327" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="end">41.4</text>
-<text x="40" y="384" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#f4f7fb" font-weight="700" text-anchor="start">Qwen3 Coder 30B</text>
+<text x="40" y="384" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#f4f7fb" font-weight="700" text-anchor="start">Qwen3.6 35B</text>
 <text x="40" y="404" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#55e1ad" font-weight="400" text-anchor="start">Arc Pro B65</text>
 <rect x="292" y="372" width="22" height="22" rx="4" fill="#55e1ad"/>
 <rect x="319" y="372" width="22" height="22" rx="4" fill="#55e1ad"/>
@@ -71,39 +71,39 @@
 <rect x="373" y="372" width="22" height="22" rx="4" fill="#55e1ad"/>
 <rect x="400" y="372" width="22" height="22" rx="4" fill="#55e1ad"/>
 <rect x="427" y="372" width="22" height="22" rx="4" fill="#55e1ad"/>
-<rect x="454" y="372" width="22" height="22" rx="4" fill="#273647"/>
+<rect x="454" y="372" width="22" height="22" rx="4" fill="#55e1ad"/>
 <rect x="481" y="372" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="508" y="372" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="535" y="372" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="562" y="372" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="589" y="372" width="22" height="22" rx="4" fill="#273647"/>
-<text x="641" y="390" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#55e1ad" font-weight="700" text-anchor="start">6/12</text>
-<text x="748" y="389" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">3/8</text>
-<text x="830" y="389" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">3/4</text>
-<text x="979" y="389" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="end">97.7</text>
-<text x="40" y="446" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#f4f7fb" font-weight="700" text-anchor="start">3D Coder 4B</text>
-<text x="40" y="466" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#55e1ad" font-weight="400" text-anchor="start">RX 6700 XT</text>
+<text x="641" y="390" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#55e1ad" font-weight="700" text-anchor="start">7/12</text>
+<text x="748" y="389" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">5/8</text>
+<text x="830" y="389" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">2/4</text>
+<text x="979" y="389" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="end">78.6</text>
+<text x="40" y="446" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#f4f7fb" font-weight="700" text-anchor="start">Qwen3 Coder 30B</text>
+<text x="40" y="466" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#55e1ad" font-weight="400" text-anchor="start">Arc Pro B65</text>
 <rect x="292" y="434" width="22" height="22" rx="4" fill="#55e1ad"/>
 <rect x="319" y="434" width="22" height="22" rx="4" fill="#55e1ad"/>
 <rect x="346" y="434" width="22" height="22" rx="4" fill="#55e1ad"/>
-<rect x="373" y="434" width="22" height="22" rx="4" fill="#273647"/>
-<rect x="400" y="434" width="22" height="22" rx="4" fill="#273647"/>
-<rect x="427" y="434" width="22" height="22" rx="4" fill="#273647"/>
+<rect x="373" y="434" width="22" height="22" rx="4" fill="#55e1ad"/>
+<rect x="400" y="434" width="22" height="22" rx="4" fill="#55e1ad"/>
+<rect x="427" y="434" width="22" height="22" rx="4" fill="#55e1ad"/>
 <rect x="454" y="434" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="481" y="434" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="508" y="434" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="535" y="434" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="562" y="434" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="589" y="434" width="22" height="22" rx="4" fill="#273647"/>
-<text x="641" y="452" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#55e1ad" font-weight="700" text-anchor="start">3/12</text>
+<text x="641" y="452" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#55e1ad" font-weight="700" text-anchor="start">6/12</text>
 <text x="748" y="451" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">3/8</text>
-<text x="830" y="451" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">0/4</text>
-<text x="979" y="451" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="end">91.3</text>
-<text x="40" y="508" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#f4f7fb" font-weight="700" text-anchor="start">Qwen2.5 Coder 3B</text>
+<text x="830" y="451" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">3/4</text>
+<text x="979" y="451" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="end">97.7</text>
+<text x="40" y="508" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#f4f7fb" font-weight="700" text-anchor="start">3D Coder 4B</text>
 <text x="40" y="528" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#55e1ad" font-weight="400" text-anchor="start">RX 6700 XT</text>
 <rect x="292" y="496" width="22" height="22" rx="4" fill="#55e1ad"/>
-<rect x="319" y="496" width="22" height="22" rx="4" fill="#273647"/>
-<rect x="346" y="496" width="22" height="22" rx="4" fill="#273647"/>
+<rect x="319" y="496" width="22" height="22" rx="4" fill="#55e1ad"/>
+<rect x="346" y="496" width="22" height="22" rx="4" fill="#55e1ad"/>
 <rect x="373" y="496" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="400" y="496" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="427" y="496" width="22" height="22" rx="4" fill="#273647"/>
@@ -113,11 +113,11 @@
 <rect x="535" y="496" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="562" y="496" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="589" y="496" width="22" height="22" rx="4" fill="#273647"/>
-<text x="641" y="514" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#55e1ad" font-weight="700" text-anchor="start">1/12</text>
-<text x="748" y="513" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">1/8</text>
+<text x="641" y="514" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#55e1ad" font-weight="700" text-anchor="start">3/12</text>
+<text x="748" y="513" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">3/8</text>
 <text x="830" y="513" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">0/4</text>
-<text x="979" y="513" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="end">135.9</text>
-<text x="40" y="570" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#f4f7fb" font-weight="700" text-anchor="start">Qwen3.5 4B</text>
+<text x="979" y="513" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="end">91.3</text>
+<text x="40" y="570" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#f4f7fb" font-weight="700" text-anchor="start">Qwen2.5 Coder 3B</text>
 <text x="40" y="590" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#55e1ad" font-weight="400" text-anchor="start">RX 6700 XT</text>
 <rect x="292" y="558" width="22" height="22" rx="4" fill="#55e1ad"/>
 <rect x="319" y="558" width="22" height="22" rx="4" fill="#273647"/>
@@ -132,10 +132,10 @@
 <rect x="562" y="558" width="22" height="22" rx="4" fill="#273647"/>
 <rect x="589" y="558" width="22" height="22" rx="4" fill="#273647"/>
 <text x="641" y="576" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#55e1ad" font-weight="700" text-anchor="start">1/12</text>
-<text x="748" y="575" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">0/8</text>
-<text x="830" y="575" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">1/4</text>
-<text x="979" y="575" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="end">94.7</text>
-<text x="40" y="632" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#f4f7fb" font-weight="700" text-anchor="start">Agentic Coder 4B</text>
+<text x="748" y="575" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">1/8</text>
+<text x="830" y="575" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">0/4</text>
+<text x="979" y="575" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="end">135.9</text>
+<text x="40" y="632" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#f4f7fb" font-weight="700" text-anchor="start">Qwen3.5 4B</text>
 <text x="40" y="652" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#55e1ad" font-weight="400" text-anchor="start">RX 6700 XT</text>
 <rect x="292" y="620" width="22" height="22" rx="4" fill="#55e1ad"/>
 <rect x="319" y="620" width="22" height="22" rx="4" fill="#273647"/>
@@ -152,28 +152,46 @@
 <text x="641" y="638" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#55e1ad" font-weight="700" text-anchor="start">1/12</text>
 <text x="748" y="637" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">0/8</text>
 <text x="830" y="637" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">1/4</text>
-<text x="979" y="637" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="end">96.5</text>
-<rect x="40" y="693" width="960" height="1" rx="0" fill="#273647"/>
-<text x="40" y="725" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#afbed0" font-weight="400" text-anchor="start">Patch = exact JSON edits. Logic = tested Python expressions. Speed = median local decode rate.</text>
-<text x="40" y="754" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#afbed0" font-weight="400" text-anchor="start">This small test checks instruction following and basic coding. It does not measure full project work.</text>
-<rect x="24" y="783" width="992" height="244" rx="14" fill="#192634"/>
-<text x="44" y="820" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f4f7fb" font-weight="700" text-anchor="start">LiveCodeBench v6</text>
-<text x="974" y="819" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#afbed0" font-weight="700" text-anchor="end">PUBLISHED SCORES   /   SEPARATE TEST</text>
-<text x="44" y="856" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#f4f7fb" font-weight="400" text-anchor="start">Gemini 3 Pro</text>
-<rect x="292" y="843" width="589" height="13" rx="6" fill="#273647"/>
-<rect x="292" y="843" width="534" height="13" rx="6" fill="#a7b3ff"/>
-<text x="974" y="856" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="700" text-anchor="end">90.7%</text>
-<text x="44" y="891" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#f4f7fb" font-weight="400" text-anchor="start">GPT-5.2</text>
-<rect x="292" y="878" width="589" height="13" rx="6" fill="#273647"/>
-<rect x="292" y="878" width="517" height="13" rx="6" fill="#a7b3ff"/>
-<text x="974" y="891" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="700" text-anchor="end">87.7%</text>
-<text x="44" y="926" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#f4f7fb" font-weight="400" text-anchor="start">Claude Opus 4.5</text>
-<rect x="292" y="913" width="589" height="13" rx="6" fill="#273647"/>
-<rect x="292" y="913" width="499" height="13" rx="6" fill="#a7b3ff"/>
-<text x="974" y="926" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="700" text-anchor="end">84.8%</text>
-<text x="44" y="961" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#f4f7fb" font-weight="400" text-anchor="start">Qwen3.5 4B</text>
-<rect x="292" y="948" width="589" height="13" rx="6" fill="#273647"/>
-<rect x="292" y="948" width="329" height="13" rx="6" fill="#55e1ad"/>
-<text x="974" y="961" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="700" text-anchor="end">55.8%</text>
-<text x="44" y="1003" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#afbed0" font-weight="400" text-anchor="start">Source: Qwen model cards. These scores are not measurements of the local GGUF files.</text>
+<text x="979" y="637" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="end">94.7</text>
+<text x="40" y="694" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#f4f7fb" font-weight="700" text-anchor="start">Agentic Coder 4B</text>
+<text x="40" y="714" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#55e1ad" font-weight="400" text-anchor="start">RX 6700 XT</text>
+<rect x="292" y="682" width="22" height="22" rx="4" fill="#55e1ad"/>
+<rect x="319" y="682" width="22" height="22" rx="4" fill="#273647"/>
+<rect x="346" y="682" width="22" height="22" rx="4" fill="#273647"/>
+<rect x="373" y="682" width="22" height="22" rx="4" fill="#273647"/>
+<rect x="400" y="682" width="22" height="22" rx="4" fill="#273647"/>
+<rect x="427" y="682" width="22" height="22" rx="4" fill="#273647"/>
+<rect x="454" y="682" width="22" height="22" rx="4" fill="#273647"/>
+<rect x="481" y="682" width="22" height="22" rx="4" fill="#273647"/>
+<rect x="508" y="682" width="22" height="22" rx="4" fill="#273647"/>
+<rect x="535" y="682" width="22" height="22" rx="4" fill="#273647"/>
+<rect x="562" y="682" width="22" height="22" rx="4" fill="#273647"/>
+<rect x="589" y="682" width="22" height="22" rx="4" fill="#273647"/>
+<text x="641" y="700" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#55e1ad" font-weight="700" text-anchor="start">1/12</text>
+<text x="748" y="699" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">0/8</text>
+<text x="830" y="699" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="start">1/4</text>
+<text x="979" y="699" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="400" text-anchor="end">96.5</text>
+<rect x="40" y="755" width="960" height="1" rx="0" fill="#273647"/>
+<text x="40" y="787" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#afbed0" font-weight="400" text-anchor="start">Patch = exact JSON edits. Logic = tested Python expressions. Speed = median local decode rate.</text>
+<text x="40" y="816" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#afbed0" font-weight="400" text-anchor="start">This small test checks instruction following and basic coding. It does not measure full project work.</text>
+<rect x="24" y="845" width="992" height="244" rx="14" fill="#192634"/>
+<text x="44" y="882" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f4f7fb" font-weight="700" text-anchor="start">LiveCodeBench v6</text>
+<text x="974" y="881" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#afbed0" font-weight="700" text-anchor="end">PUBLISHED SCORES   /   SEPARATE TEST</text>
+<text x="44" y="918" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#f4f7fb" font-weight="400" text-anchor="start">Gemini 3 Pro</text>
+<rect x="292" y="905" width="589" height="13" rx="6" fill="#273647"/>
+<rect x="292" y="905" width="534" height="13" rx="6" fill="#a7b3ff"/>
+<text x="974" y="918" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="700" text-anchor="end">90.7%</text>
+<text x="44" y="953" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#f4f7fb" font-weight="400" text-anchor="start">GPT-5.2</text>
+<rect x="292" y="940" width="589" height="13" rx="6" fill="#273647"/>
+<rect x="292" y="940" width="517" height="13" rx="6" fill="#a7b3ff"/>
+<text x="974" y="953" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="700" text-anchor="end">87.7%</text>
+<text x="44" y="988" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#f4f7fb" font-weight="400" text-anchor="start">Claude Opus 4.5</text>
+<rect x="292" y="975" width="589" height="13" rx="6" fill="#273647"/>
+<rect x="292" y="975" width="499" height="13" rx="6" fill="#a7b3ff"/>
+<text x="974" y="988" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="700" text-anchor="end">84.8%</text>
+<text x="44" y="1023" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#f4f7fb" font-weight="400" text-anchor="start">Qwen3.5 4B</text>
+<rect x="292" y="1010" width="589" height="13" rx="6" fill="#273647"/>
+<rect x="292" y="1010" width="329" height="13" rx="6" fill="#55e1ad"/>
+<text x="974" y="1023" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f4f7fb" font-weight="700" text-anchor="end">55.8%</text>
+<text x="44" y="1065" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#afbed0" font-weight="400" text-anchor="start">Source: Qwen model cards. These scores are not measurements of the local GGUF files.</text>
 </svg>
