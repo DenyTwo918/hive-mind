@@ -14,6 +14,8 @@ Run `python -B chart.py` to redraw the SVG from the saved records. Optional host
 
 ## Run locally
 
+Use `Run-B65.cmd --plan` or `Run-AMD.cmd --plan` to check a fresh queue before installing a card. This verifies existing library hashes, estimates total network transfer and checks the largest download plus the disk reserve. It skips inference, downloads and GitHub writes. Resumed or already scored runs can use less data.
+
 Windows, Python 3.11+, Git, authenticated GitHub CLI. Place the Vulkan llama.cpp Windows distribution in runtime/ (tested b13599, 06a0bf671). Run from the benchmarks branch. No inference API, no login to Hugging Face. Some model repositories may require separate license acceptance.
 
 - Run-AMD.cmd and Run-B65.cmd select an RX 6700 XT or Arc Pro B65 respectively, wait up to 12 hours per idle check and publish to the public benchmarks branch. Only one runner at a time.

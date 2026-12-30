@@ -96,3 +96,11 @@ class TestBench(unittest.TestCase):
         with patch.object(bench.subprocess,'run',return_value=types.SimpleNamespace(stdout=listing.splitlines()[0],stderr=b'')):
             with self.assertRaisesRegex(RuntimeError,'absent'):
                 bench.engine.detect('b65')
+
+    def test_plan_reuses_library_and_counts_only_peak_download(self):
+        from types import SimpleNamespace
+        catalog={str(i):dict(filename=str(i),sha256='unused',size=i) for i in [3,7,9]}
+        with patch.object(bench.fetch,'_valid',side_effect=[False,False,True]), \
+                patch.object(bench.shutil,'disk_usage',return_value=SimpleNamespace(free=bench.fetch.RESERVE+7)), \
+                patch('builtins.print'):
+            self.assertEqual(bench.plan(list(catalog),catalog,bench.ROOT),(10,bench.fetch.RESERVE+7))

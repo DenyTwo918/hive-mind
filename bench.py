@@ -1,5 +1,5 @@
 """Serial local benchmark. Publish before removing a managed download."""
-import contextlib, argparse, datetime, hashlib, json, re, sqlite3, statistics, subprocess, time, uuid
+import shutil, contextlib, argparse, datetime, hashlib, json, re, sqlite3, statistics, subprocess, time, uuid
 from pathlib import Path
 import engine, fetch
 
@@ -141,6 +141,22 @@ def measure(model,meta,opts):
             if fetch.cleanup(path,sha,CACHE):
                 print('Removed verified benchmark download',model,flush=True)
 
+def plan(models,catalog,library):
+    pending=[]
+    for model in models:
+        meta=catalog[model]
+        local=fetch._valid(library/meta['filename'],meta['sha256'],meta['size'])
+        if not local:
+            pending.append(meta['size'])
+        print(f"{model:24} {meta['size']/1e9:6.2f} GB  "+('verified library file' if local else 'download'))
+    peak=max(pending,default=0)+fetch.RESERVE
+    free=shutil.disk_usage(ROOT).free
+    print(f"Fresh run: up to {sum(pending)/1e9:.2f} GB transfer, {peak/1e9:.2f} GB free space needed for serial cleanup including reserve.")
+    print(f"Disk free: {free/1e9:.2f} GB. This preview does not test GPU compatibility.")
+    if free<peak:
+        raise OSError('Insufficient free space for the largest individual download')
+    return sum(pending),peak
+
 def main():
     import msvcrt
     parser=argparse.ArgumentParser()
@@ -150,12 +166,16 @@ def main():
     parser.add_argument('--idle-wait',type=int,default=120)
     parser.add_argument('--publish',action='store_true')
     parser.add_argument('--repeat',action='store_true')
+    parser.add_argument('--plan',action='store_true',help='Preview a fresh serial queue without GPU, network or publication')
     opts=parser.parse_args()
     catalog=json.loads((ROOT/'catalog.json').read_text())
     available=[k for k,v in catalog.items() if v['target'] in ('both',opts.gpu)]
     models=opts.models or sorted(available,key=lambda key: catalog[key]['target']=='both')
     if set(models)-set(available):
         parser.error('Unknown model or incompatible GPU')
+    if opts.plan:
+        plan(models,catalog,opts.library)
+        return
     for d in (CACHE,RUNS,DB.parent,TMP):
         d.mkdir(exist_ok=True)
     with (TMP/'lock').open('a+b') as handle:
