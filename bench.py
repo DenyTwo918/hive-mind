@@ -164,14 +164,19 @@ def measure(model,meta,opts):
 
 def plan(models,catalog,library):
     pending=[]
+    reclaimed=0
+    peak=0
     for model in models:
         meta=catalog[model]
         local=fetch._valid(library/meta['filename'],meta['sha256'],meta['size'])
         ready=not local and staged_file(model,meta)
         if not local and not ready:
             pending.append(meta['size'])
+            peak=max(peak,meta['size']-reclaimed)
+        if ready:
+            reclaimed+=meta['size']
         print(f"{model:24} {meta['size']/1e9:6.2f} GB  "+('verified library file' if local else 'verified staged file' if ready else 'download'))
-    peak=max(pending,default=0)+fetch.RESERVE
+    peak+=fetch.RESERVE
     free=shutil.disk_usage(ROOT).free
     print(f"Fresh run: up to {sum(pending)/1e9:.2f} GB transfer, {peak/1e9:.2f} GB free space needed for serial cleanup including reserve.")
     print(f"Disk free: {free/1e9:.2f} GB. This preview does not test GPU compatibility.")

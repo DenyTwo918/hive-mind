@@ -125,3 +125,13 @@ class TestBench(unittest.TestCase):
                 self.assertIsNone(bench.staged_file('other',meta))
                 path.write_bytes(b'GGUFchanged')
                 self.assertIsNone(bench.staged_file('sample',meta))
+
+    def test_plan_reclaims_staged_file_only_after_its_turn(self):
+        from types import SimpleNamespace
+        catalog={str(i):dict(filename=str(i),sha256='unused',size=i) for i in [3,7]}
+        with patch.object(bench.fetch,'_valid',return_value=False), \
+                patch.object(bench,'staged_file',side_effect=lambda name,meta: name=='3'), \
+                patch.object(bench.shutil,'disk_usage',return_value=SimpleNamespace(free=bench.fetch.RESERVE+7)), \
+                patch('builtins.print'):
+            self.assertEqual(bench.plan(['3','7'],catalog,bench.ROOT),(7,bench.fetch.RESERVE+4))
+            self.assertEqual(bench.plan(['7','3'],catalog,bench.ROOT),(7,bench.fetch.RESERVE+7))
