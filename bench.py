@@ -102,6 +102,20 @@ def idle(profile,size,wait):
         print('Waiting for idle GPU',flush=True)
         time.sleep(min(60,max(0,deadline-time.monotonic())))
 
+def staged_file(model,meta):
+    receipt=TMP/'staged.json'
+    if not receipt.is_file() or receipt.is_symlink():
+        return None
+    data=json.loads(receipt.read_bytes())
+    sha=meta['sha256']
+    if (data.get('model')!=model or data.get('sha256')!=sha or data.get('size')!=meta['size']
+            or data.get('filename')!=meta['filename'] or not re.fullmatch('[a-f0-9]{40}',data.get('revision',''))):
+        return None
+    for path in CACHE.glob(sha+'-*.gguf'):
+        if fetch._owned(path,sha,CACHE) and fetch._valid(path,sha,meta['size']):
+            return path,data['revision']
+    return None
+
 def measure(model,meta,opts):
     hw=engine.detect(opts.gpu)
     sha=meta['sha256']
@@ -113,7 +127,11 @@ def measure(model,meta,opts):
         idle(opts.gpu,meta['size'],opts.idle_wait)
         path=opts.library/meta['filename']
         revision='local-verified'
-        if not fetch._valid(path,sha,meta['size']):
+        ready=staged_file(model,meta)
+        if ready:
+            path,revision=ready
+            print('Using verified staged file',model,flush=True)
+        elif not fetch._valid(path,sha,meta['size']):
             print('Fetching',model,flush=True)
             _,expected,length=fetch._metadata(meta['repo'],meta['filename'])
             if expected!=sha or length!=meta['size']:
@@ -139,6 +157,9 @@ def measure(model,meta,opts):
         publish()
         for path in CACHE.glob(sha+'-*.gguf'):
             if fetch.cleanup(path,sha,CACHE):
+                receipt=TMP/'staged.json'
+                if receipt.is_file() and not receipt.is_symlink() and json.loads(receipt.read_bytes()).get('sha256')==sha:
+                    receipt.unlink()
                 print('Removed verified benchmark download',model,flush=True)
 
 def plan(models,catalog,library):
@@ -146,9 +167,10 @@ def plan(models,catalog,library):
     for model in models:
         meta=catalog[model]
         local=fetch._valid(library/meta['filename'],meta['sha256'],meta['size'])
-        if not local:
+        ready=not local and staged_file(model,meta)
+        if not local and not ready:
             pending.append(meta['size'])
-        print(f"{model:24} {meta['size']/1e9:6.2f} GB  "+('verified library file' if local else 'download'))
+        print(f"{model:24} {meta['size']/1e9:6.2f} GB  "+('verified library file' if local else 'verified staged file' if ready else 'download'))
     peak=max(pending,default=0)+fetch.RESERVE
     free=shutil.disk_usage(ROOT).free
     print(f"Fresh run: up to {sum(pending)/1e9:.2f} GB transfer, {peak/1e9:.2f} GB free space needed for serial cleanup including reserve.")

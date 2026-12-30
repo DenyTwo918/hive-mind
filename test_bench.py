@@ -104,3 +104,24 @@ class TestBench(unittest.TestCase):
                 patch.object(bench.shutil,'disk_usage',return_value=SimpleNamespace(free=bench.fetch.RESERVE+7)), \
                 patch('builtins.print'):
             self.assertEqual(bench.plan(list(catalog),catalog,bench.ROOT),(10,bench.fetch.RESERVE+7))
+
+    def test_staged_file_requires_owner_and_current_digest(self):
+        import hashlib, json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory(dir=bench.ROOT) as folder:
+            root=Path(folder)
+            with patch.object(bench,'TMP',root),patch.object(bench,'CACHE',root):
+                payload=b'GGUFfixture'
+                digest=hashlib.sha256(payload).hexdigest()
+                nonce='9'*32
+                path=root/(digest+'-'+nonce+'.gguf')
+                path.write_bytes(payload)
+                meta=dict(sha256=digest,filename='sample.gguf',size=len(payload))
+                revision='a'*40
+                (root/'staged.json').write_text(json.dumps(dict(**meta,model='sample',revision=revision)))
+                self.assertIsNone(bench.staged_file('sample',meta))
+                bench.fetch._marker(path).write_text(json.dumps(dict(sha256=digest,nonce=nonce)))
+                self.assertEqual(bench.staged_file('sample',meta),(path,revision))
+                self.assertIsNone(bench.staged_file('other',meta))
+                path.write_bytes(b'GGUFchanged')
+                self.assertIsNone(bench.staged_file('sample',meta))

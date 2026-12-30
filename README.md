@@ -12,6 +12,12 @@ Published scores in the second chart come from the [Qwen3.5 397B model card](htt
 
 Run `python -B chart.py` to redraw the SVG from the saved records. Optional hosted evaluations use `python -B reference.py gpt-6.3-astra` or `python -B reference.py gpt-6.2-sol` with the Windows Codex app and an active ChatGPT subscription. These consume subscription quota. Each run resumes from its local checkpoint.
 
+## Prepare before installing an Arc Pro B65
+
+Run `python -B prefetch.py` to stage the first B65-only model on this drive. It checks catalog metadata, refuses to mix downloads, and stores a local receipt only after SHA-256 verification. Run the same command after an interruption. This explicit prefetch is the only download path that does not require the target GPU.
+
+After installation, run `Run-B65.cmd`. The runner checks the staged file against its receipt and catalog before inference, without contacting the model host again. Publication still needs GitHub access. Managed weights are removed only after publication succeeds.
+
 ## Run locally
 
 Use `Run-B65.cmd --plan` or `Run-AMD.cmd --plan` to check a fresh queue before installing a card. This verifies existing library hashes, estimates total network transfer and checks the largest download plus the disk reserve. It skips inference, downloads and GitHub writes. Resumed or already scored runs can use less data.
