@@ -9,7 +9,6 @@ RUNS=ROOT/'runs'
 TMP=ROOT/'tmp'
 DB=ROOT/'data'/'bench.sqlite'
 REMOTE='DenyTwo918/hive-mind'
-FILES='.gitignore README.md B65.md RESULTS.md bench.py engine.py fetch.py cases.py functional.py catalog.json test_cases.py test_fetch.py test_functional.py test_bench.py Run-AMD.cmd Run-B65.cmd'.split()
 
 def command(*args):
     return subprocess.check_output(args,cwd=ROOT,text=True,timeout=120).strip()
@@ -20,20 +19,37 @@ def verify_remote():
     for flag in ([],['--push']):
         if command('git','remote','get-url',*flag,'--all','origin')!='https://github.com/'+REMOTE+'.git':
             raise RuntimeError('Unexpected origin')
-    if command('gh','repo','view',REMOTE,'--json','isPrivate','--jq','.isPrivate')!='true':
-        raise RuntimeError('Private repo required')
+    if command('gh','repo','view',REMOTE,'--json','visibility','--jq','.visibility')!='PUBLIC':
+        raise RuntimeError('Expected public benchmark repository')
 
 def publish():
     verify_remote()
-    files=[f for f in FILES if (ROOT/f).is_file()]
-    files += ['runs/'+p.name for p in RUNS.glob('*.json') if re.fullmatch('[a-f0-9]{32}.json',p.name)]
+    if command('git','diff','--cached','--name-only'):
+        raise RuntimeError('Refusing to publish staged changes')
+    ref='refs/heads/benchmarks'
+    remote=command('git','ls-remote','origin',ref).split()[0]
+    pending=command('git','rev-parse','HEAD')!=remote
+    files=['RESULTS.md']
+    allowed=set('id model repo filename sha256 revision build suite utc context temperature seed device gpu vram_mib free_mib load_s offloaded_layers cases condition patch functional median_tps input_tokens output_tokens seconds'.split())
+    fields=set('case track passed seconds input_tokens output_tokens decode_tps finish'.split())
+    for p in RUNS.glob('*.json'):
+        r=json.loads(p.read_text())
+        if (p.is_symlink() or not re.fullmatch(r'[a-f0-9]{32}\.json',p.name)
+                or set(r)!=allowed or r['id']!=p.stem or any(set(c)!=fields for c in r['cases'])):
+            raise RuntimeError('Unexpected public record fields')
+        files.append('runs/'+p.name)
+    if pending:
+        if (command('git','rev-parse','HEAD^')!=remote
+                or command('git','log','-1','--format=%s')!='Record Hive Mind Vulkan coding benchmarks'
+                or set(command('git','diff','--name-only',remote,'HEAD').splitlines())-set(files)
+                or command('git','diff','--name-only','HEAD','--',*files)):
+            raise RuntimeError('Review pending commits before publishing')
     command('git','add','--',*files)
     staged=command('git','diff','--cached','--name-only').splitlines()
-    if set(staged)-set(files) or set(command('git','ls-files').splitlines())-set(files):
+    if set(staged)-set(files):
         raise RuntimeError('Unexpected files')
     if staged:
         command('git','commit','-m','Record Hive Mind Vulkan coding benchmarks')
-    ref='refs/heads/benchmarks'
     command('git','push','origin','HEAD:'+ref)
     head=command('git','rev-parse','HEAD')
     if command('git','ls-remote','origin',ref).split()[0]!=head:
@@ -52,7 +68,7 @@ def summarize(r):
 
 def index():
     records=sorted([json.loads(p.read_text()) for p in RUNS.glob('*.json')],key=lambda r:r['utc'])
-    lines=['# Hive Mind · Vulkan coding runs','',
+    lines=['# Hive Mind Â· Vulkan coding runs','',
            '| UTC | Conditions | Model | GPU | Patch /8 | Functional /4 | Median decode tok/s | Input / output | Request time (s) |',
            '|---|---|---|---|---:|---:|---:|---:|---:|']
     with contextlib.closing(sqlite3.connect(DB)) as db, db:
