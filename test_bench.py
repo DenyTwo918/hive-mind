@@ -67,3 +67,21 @@ class TestBench(unittest.TestCase):
             self.assertEqual((get.call_count,run.call_count,publish.call_count),(1,1,2))
             with contextlib.closing(sqlite3.connect(bench.DB)) as db:
                 self.assertEqual(db.execute('select count(*) from scores').fetchone(),(1,))
+
+    def test_comparison_excludes_uncontrolled_pilot(self):
+        import chart, tempfile, json
+        from pathlib import Path
+        import xml.etree.ElementTree as ET
+        with tempfile.TemporaryDirectory(dir=bench.ROOT) as folder:
+            root=Path(folder)
+            (root/'runs').mkdir()
+            (root/'references').mkdir()
+            cases=[dict(case=str(i),track='patch' if i<8 else 'functional',passed=i<9) for i in range(12)]
+            item=dict(model='qwen35-4b',condition='pilot-uncontrolled',utc='2026',gpu='RX 6700 XT',cases=cases)
+            (root/'runs'/'pilot.json').write_text(json.dumps(item))
+            (root/'references'/'test.json').write_text(json.dumps(dict(model='gpt-6.3-astra',utc='2026',cases=cases)))
+            chart.draw(root)
+            values=[el.text for el in ET.parse(root/'comparison.svg').iter() if el.text]
+            self.assertNotIn('RX 6700 XT',values)
+            self.assertIn('9/12',values)
+            self.assertIn('GPT-6.3 Astra',values)

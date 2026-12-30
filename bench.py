@@ -74,6 +74,11 @@ def index():
     with contextlib.closing(sqlite3.connect(DB)) as db, db:
         db.execute('CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, model TEXT, gpu TEXT, utc TEXT, suite TEXT, record TEXT)')
         db.execute('CREATE TABLE IF NOT EXISTS scores(run_id TEXT, task TEXT, passed INTEGER, seconds REAL, tps REAL, PRIMARY KEY(run_id,task))')
+        db.execute('CREATE TABLE IF NOT EXISTS hosted(model TEXT, effort TEXT, utc TEXT, task TEXT, track TEXT, passed INTEGER, PRIMARY KEY(model,effort,utc,task))')
+        for path in (ROOT/'references').glob('*.json'):
+            ref=json.loads(path.read_text(encoding='utf-8'))
+            db.executemany('INSERT OR REPLACE INTO hosted VALUES(?,?,?,?,?,?)',
+                           [(ref['model'],ref['effort'],ref['utc'],c['case'],c['track'],c['passed']) for c in ref['cases']])
         for r in records:
             db.execute('INSERT OR REPLACE INTO runs VALUES(?,?,?,?,?,?)',(r['id'],r['model'],r['gpu'],r['utc'],r['suite'],json.dumps(r)))
             db.executemany('INSERT OR REPLACE INTO scores VALUES(?,?,?,?,?)',[(r['id'],c['case'],c['passed'],c['seconds'],c['decode_tps']) for c in r['cases']])
