@@ -117,7 +117,10 @@ def _parallel(url, part, offset, size):
                     batch.append(pool.submit(_range, url, offset, end, size))
                     offset = end + 1
                 for future in batch:
-                    output.write(future.result())
+                    block = future.result()
+                    if shutil.disk_usage(part.parent).free < RESERVE + len(block):
+                        raise OSError("Disk reserve reached, resume this transfer later")
+                    output.write(block)
                     output.flush()
 
 
@@ -181,6 +184,8 @@ def get(repo, filename, cache: Path):
                             break
                         if offset + len(chunk) > size:
                             raise ValueError("Download exceeds expected size")
+                        if shutil.disk_usage(part.parent).free < RESERVE + len(chunk):
+                            raise OSError("Disk reserve reached, resume this transfer later")
                         f.write(chunk)
                         offset += len(chunk)
     if not _valid(part, digest, size):

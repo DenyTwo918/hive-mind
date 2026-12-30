@@ -37,6 +37,20 @@ class FetchTests(unittest.TestCase):
                 "Content-Range": f"bytes {start}-{len(self.data)-1}/{len(self.data)}"})
         return Response(self.data)
 
+    def test_disk_reserve_during_download_preserves_prefix(self):
+        from types import SimpleNamespace
+        part = self.cache / 'reserve.part'
+        with patch.object(fetch, 'RANGE_SIZE', 4), patch.object(fetch, '_range', return_value=b'abcd'), \
+                patch.object(fetch.shutil, 'disk_usage', side_effect=[
+                    SimpleNamespace(free=fetch.RESERVE + 4), SimpleNamespace(free=fetch.RESERVE + 3)]):
+            with self.assertRaisesRegex(OSError, 'Disk reserve'):
+                fetch._parallel('unused', part, 0, 8)
+            self.assertEqual(part.read_bytes(), b'abcd')
+        with patch.object(fetch, 'RANGE_SIZE', 4), patch.object(fetch, '_range', return_value=b'efgh'), \
+                patch.object(fetch.shutil, 'disk_usage', return_value=SimpleNamespace(free=fetch.RESERVE + 4)):
+            fetch._parallel('unused', part, part.stat().st_size, 8)
+        self.assertEqual(part.read_bytes(), b'abcdefgh')
+
     @patch.object(fetch, "RESERVE", 0)
     def test_download_reuse_cleanup(self):
         unrelated = self.cache / "unrelated.gguf"
